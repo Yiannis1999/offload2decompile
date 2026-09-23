@@ -73,7 +73,7 @@ if __name__ == "__main__":
             continue
 
         disassembly = disassemble_file(bin_path)
-        generated_src = decompile_with_gemini(disassembly, bin_name)
+        generated_src = decompile_with_gemini(disassembly)
 
         with open(pred_path, "w", encoding="utf-8") as f:
             f.write(generated_src)
