@@ -29,9 +29,26 @@ offload2decompile/
 ├── offload2decompile.ipynb     # Jupyter notebook for model training and experiments
 ├── predict.py                  # Script to generate decompilation predictions
 ├── predict_llm.py              # Script to generate predictions via LLM
+├── requirements.txt            # Python dependencies
 ├── standardize.sh              # Script to standardize the dataset
 └── test.c                      # Sample C program
 ```
+
+## Installation
+
+Install dependencies (Ubuntu/Debian):
+
+```sh
+sudo apt install python3-pip python3-dev build-essential libclang-18-dev clang-format
+```
+
+Install Python dependencies:
+
+```sh
+pip install -r requirements.txt
+```
+
+Install [c-standardization-tools](https://github.com/yiannis1999/c-standardization-tools) in `../c-standardization-tools` using the provided instructions.
 
 ## Usage
 
@@ -39,24 +56,27 @@ offload2decompile/
 `.c` sources should be provided in `data/train/src`.
 
 Standardize and filter the dataset (ignore any errors during this step):
- ```bash
- ./standardize.sh
- ./filter.sh
- ```
+
+```sh
+./standardize.sh
+./filter.sh
+```
 
 Build the training dataset:
- ```bash
- cd data/train
- make
- cd ../..
- ```
+
+```sh
+cd data/train
+make
+cd ../..
+```
 
 ### Training
 
 Compile the sample program:
- ```bash
- make
- ```
+
+```sh
+make
+```
 
 Run the `offload2decompile.ipynb` Jupyter Notebook.
 
@@ -65,7 +85,8 @@ Run the `offload2decompile.ipynb` Jupyter Notebook.
 The evaluation dataset is provided in `data/test/src`.
 
 Build the evaluation dataset:
-```bash
+
+```sh
 cd data/test
 make
 cd ../..
@@ -74,11 +95,13 @@ cd ../..
 ### Evaluation
 
 Generate predictions:
-```bash
+
+```sh
 python3 predict.py
 ```
 
 Evaluate the predictions:
-```bash
+
+```sh
 python3 benchmark.py
 ```

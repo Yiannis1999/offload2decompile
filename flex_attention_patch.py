@@ -136,7 +136,7 @@ class FlexT5Attention(nn.Module):
         mask=None,
         key_value_states=None,
         position_bias=None,
-        past_key_value=None,
+        past_key_values=None,
         use_cache=False,
         output_attentions=False,
         **kwargs,
@@ -145,13 +145,11 @@ class FlexT5Attention(nn.Module):
 
         if not self.is_decoder:
             use_cache = False
-            past_key_value = None
-        elif past_key_value is None:
-            past_key_value = kwargs.get("past_key_values")
+            past_key_values = None
 
         pb = position_bias[0] if isinstance(position_bias, tuple) else position_bias
 
-        use_flex = q_len > 1 and not use_cache and not output_attentions and (pb is None or pb.numel() == 0) and past_key_value is None
+        use_flex = q_len > 1 and not use_cache and not output_attentions and (pb is None or pb.numel() == 0) and past_key_values is None
 
         if not use_flex:
             return self._stock_forward(
@@ -159,7 +157,7 @@ class FlexT5Attention(nn.Module):
                 mask=mask,
                 key_value_states=key_value_states,
                 position_bias=position_bias,
-                past_key_value=past_key_value,
+                past_key_values=past_key_values,
                 use_cache=use_cache,
                 output_attentions=output_attentions,
                 **kwargs,
@@ -192,7 +190,7 @@ class FlexT5Attention(nn.Module):
             attn_out = _flex_enc(q, k, v, bias_w, src.bucket_map, mask_qk, mask_1d, src.num_buckets_half)
 
         attn_out = self.o(attn_out.transpose(1, 2).contiguous().view(batch, q_len, self.inner_dim))
-        return attn_out, torch.empty(0, device=q.device)
+        return attn_out, torch.empty(0, device=q.device), None
 
 
 def patch_t5_with_flex_attention(model: T5ForConditionalGeneration) -> T5ForConditionalGeneration:

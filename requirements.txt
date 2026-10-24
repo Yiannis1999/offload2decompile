@@ -1,0 +1,13 @@
+accelerate
+capstone
+datasets
+editdistance
+evaluate
+google-genai
+ipynb
+jupyter
+libclang
+numpy
+pyelftools
+torch
+transformers
